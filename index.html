@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FAP PRECIOUS | Institutional Real Estate Equity | Kenya</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --apple-bg: #fbfbfd;
+            --white: #ffffff;
+            --black: #000000;
+            --gray-text: #6e6e73;
+            --blue-link: #0066cc;
+            --accent-gold: #c6a34f;
+            --glass-blur: rgba(255, 255, 255, 0.72);
+            --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: var(--apple-bg);
+            color: var(--black);
+            line-height: 1.45;
+            letter-spacing: -0.012em;
+            overflow-x: hidden;
+        }
+
+        /* Apple-Style Navigation */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 2000;
+            background: var(--glass-blur);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .navbar { height: 54px; max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; }
+        .logo { font-weight: 700; font-size: 1.1rem; color: var(--black); text-decoration: none; letter-spacing: -0.04em; }
+        .logo span { color: var(--accent-gold); }
+        nav { display: flex; gap: 34px; }
+        nav a { color: var(--black); font-size: 0.8rem; font-weight: 400; text-decoration: none; opacity: 0.8; transition: 0.3s; }
+        nav a:hover { opacity: 1; color: var(--blue-link); }
+
+        /* Immersive Hero */
+        .hero {
+            height: 90vh; 
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white;
+        }
+
+        .hero-content { max-width: 900px; padding: 20px; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-bottom: 20px; }
+        .hero p { font-size: 1.4rem; font-weight: 500; opacity: 0.9; margin-bottom: 40px; }
+
+        /* General Layout */
+        section { padding: 100px 0; }
+        .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+        .section-tag { color: var(--accent-gold); font-weight: 700; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 10px; display: block; }
+        .section-title { font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 50px; }
+
+        /* Property Grid */
+        .property-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .prop-card {
+            background: white; border-radius: 22px; overflow: hidden;
+            transition: var(--transition-smooth); cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.05); position: relative;
+        }
+        .prop-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.12); }
+        .prop-img-box { height: 450px; overflow: hidden; }
+        .prop-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .prop-overlay-info {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+        }
+
+        /* Apple Modal */
+        .modal {
+            position: fixed; inset: 0; background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(25px); display: none; z-index: 3000;
+            align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: var(--white); width: 95%; max-width: 1100px;
+            height: 85vh; border-radius: 32px; display: grid; grid-template-columns: 1.2fr 0.8fr;
+            overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,0.2); position: relative;
+        }
+        .modal-gallery { background: #000; position: relative; }
+        .modal-main-img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s opacity; }
+        .gallery-tabs {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 12px; background: rgba(255,255,255,0.2);
+            padding: 8px; border-radius: 50px; backdrop-filter: blur(10px);
+        }
+        .tab-dot { width: 60px; height: 40px; border-radius: 8px; cursor: pointer; opacity: 0.6; overflow: hidden; border: 2px solid transparent; }
+        .tab-dot.active { opacity: 1; border-color: var(--white); }
+        .tab-dot img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-details { padding: 60px; overflow-y: auto; }
+        .close-btn { position: absolute; top: 20px; right: 20px; font-size: 2rem; cursor: pointer; z-index: 10; width: 44px; height: 44px; background: #f2f2f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+        .lead-form input { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid #d2d2d7; margin-bottom: 12px; font-size: 1rem; font-family: inherit; }
+        .lead-form button { width: 100%; padding: 18px; border-radius: 12px; background: var(--blue-link); color: white; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .lead-form button:hover { background: #0077ed; }
+
+        /* Floating Action Hub */
+        .contact-hub { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 12px; z-index: 5000; }
+        .hub-btn { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transition: 0.3s; }
+        .hub-btn:hover { transform: scale(1.1); }
+
+        @media (max-width: 900px) {
+            .property-grid, .modal-content, .intel-dashboard { grid-template-columns: 1fr !important; }
+            .modal-content { height: 95vh; }
+            nav { display: none; }
+            .section-title { font-size: 2.2rem; }
+            .services-grid { grid-template-columns: 1fr !important; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <a href="#" class="logo">FAP <span>PRECIOUS</span></a>
+        <nav>
+            <a href="#properties">Acquisitions</a>
+            <a href="#intel">Intelligence</a>
+            <a href="#services">Services</a>
+        </nav>
+        <a href="tel:+254777777798" style="background:var(--black); color:white; padding: 8px 18px; border-radius:20px; font-size:0.75rem; text-decoration:none; font-weight:600;">Contact</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="section-tag" style="color:white; opacity:0.8;">Boutique Real Estate Advisory</span>
+        <h1>Acquire. Liquidate. <span>Scale.</span></h1>
+        <p>Strategic Property Consultancy for East African Investors.</p>
+        <a href="#properties" style="background:white; color:black; padding: 18px 40px; border-radius:40px; text-decoration:none; font-weight:600; font-size: 1.1rem; display: inline-block;">Explore Assets</a>
+    </div>
+</section>
+
+<section id="properties" class="container">
+    <span class="section-tag">Market Curations</span>
+    <h2 class="section-title">Prime Acquisitions</h2>
+    <div class="property-grid">
+        <div class="prop-card" onclick="openAppleModal('NYALI LUXE VILLA', 'KES 42.0M', 'Nyali, Mombasa')">
+            <div class="prop-img-box"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"></div>
+            <div class="prop-overlay-info">
+                <p style="font-weight:700; font-size:1.2rem;">Nyali Luxe Portfolio</p>
+                <p style="opacity:0.8; font-size:0.9rem;">5-Bed Mansion • 12% Yield</p>
+            </div>
+        </div>
+        <div class="prop-card" onclick="openAppleModal('OCEANVIEW SUITE', 'KES 16.5M', 'Shanzu, North Coast')">
+            <div class="prop-img-box"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80"></div>
+            <div class="prop-overlay-info">
+                <p style="font-weight:700; font-size:1.2rem;">Oceanview Executive</p>
+                <p style="opacity:0.8; font-size:0.9rem;">2-Bed Penthouse • High ROI</p>
+            </div>
+        </div>
+        <div class="prop-card" onclick="openAppleModal('KILIFI HORIZON', 'KES 8.5M', 'Bofa Beach, Kilifi')">
+            <div class="prop-img-box"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"></div>
+            <div class="prop-overlay-info">
+                <p style="font-weight:700; font-size:1.2rem;">Kilifi Horizon Land</p>
+                <p style="opacity:0.8; font-size:0.9rem;">Beachfront Land • Pre-Development</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="intel" style="background: #000; color: white; border-radius: 40px; margin: 0 20px;">
+    <div class="container">
+        <span class="section-tag">Quantitative Research</span>
+        <h2 class="section-title" style="color: white;">Market Intelligence</h2>
+        <div class="intel-dashboard" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 60px 0;">
+            <div class="metric-box">
+                <h4 style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; color: var(--white);">+12.4%</h4>
+                <p style="color: #86868b; border-left: 2px solid var(--accent-gold); padding-left: 20px;">Annual Appreciation<br><small>Mombasa North Coast</small></p>
+            </div>
+            <div class="metric-box">
+                <h4 style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; color: var(--white);">92%</h4>
+                <p style="color: #86868b; border-left: 2px solid var(--accent-gold); padding-left: 20px;">Asset Occupancy<br><small>Verified Q1 2026</small></p>
+            </div>
+            <div class="metric-box">
+                <h4 style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; color: var(--white);">4.2B+</h4>
+                <p style="color: #86868b; border-left: 2px solid var(--accent-gold); padding-left: 20px;">Advised Volume<br><small>Strategic Deal Flow</small></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="container">
+    <div class="services-grid" style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: center;">
+        <div>
+            <span class="section-tag">Consultancy Level</span>
+            <h2 class="section-title">Strategic Verticals</h2>
+            <p style="color: var(--gray-text); font-size: 1.1rem; line-height: 1.6;">Precision wealth engineering through four core pillars.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+            <div style="background: #f5f5f7; padding: 30px; border-radius: 24px;"><h3>01. Sales</h3><p style="font-size: 0.9rem; color: var(--gray-text);">Discreet disposal of prime assets.</p></div>
+            <div style="background: #f5f5f7; padding: 30px; border-radius: 24px;"><h3>02. Marketing</h3><p style="font-size: 0.9rem; color: var(--gray-text);">Institutional grade positioning.</p></div>
+            <div style="background: #f5f5f7; padding: 30px; border-radius: 24px;"><h3>03. Management</h3><p style="font-size: 0.9rem; color: var(--gray-text);">Yield-focused asset care.</p></div>
+            <div style="background: #f5f5f7; padding: 30px; border-radius: 24px;"><h3>04. Letting</h3><p style="font-size: 0.9rem; color: var(--gray-text);">High-occupancy strategies.</p></div>
+        </div>
+    </div>
+</section>
+
+<footer style="background: #000; color: #86868b; padding: 100px 0 40px;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 60px; margin-bottom: 60px;">
+            <div>
+                <h3 style="color: white; margin-bottom: 20px;">FAP PRECIOUS</h3>
+                <p style="font-size: 0.95rem; max-width: 400px;">Private real estate advisory built on data intelligence and legal rigor. Professional consultancy for the coastal market.</p>
+            </div>
+            <div>
+                <h4 style="color: white; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 20px;">Location</h4>
+                <p style="color: white;">Nyali, Mombasa, Kenya</p>
+                <p>Principal: +254 777 777 798</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1);">
+                <h4 style="color: white; margin-bottom: 10px;">Contact Desk</h4>
+                <a href="mailto:fapconsultancy@gmail.com" style="color: var(--blue-link); text-decoration: none; display: block; margin-bottom: 10px;">fapconsultancy@gmail.com</a>
+                <p style="font-size: 0.8rem;">Mon - Fri: 09:00 - 17:00</p>
+            </div>
+        </div>
+        <p style="font-size: 0.75rem; border-top: 1px solid #333; padding-top: 30px;">© 2026 FAP Precious Properties. Professional Consultancy Level.</p>
+    </div>
+</footer>
+
+<div class="modal" id="appleModal">
+    <div class="modal-content">
+        <span onclick="closeAppleModal()" class="close-btn">&times;</span>
+        <div class="modal-gallery">
+            <img id="modalMain" class="modal-main-img" src="">
+            <div id="miniTabs" class="gallery-tabs"></div>
+        </div>
+        <div class="modal-details">
+            <span id="mLocation" class="section-tag"></span>
+            <h2 id="mTitle" style="margin-bottom: 10px;"></h2>
+            <p id="mPrice" style="color: var(--blue-link); font-size: 1.5rem; font-weight: 700; margin-bottom: 30px;"></p>
+            <form class="lead-form" onsubmit="handleInquiry(); return false;">
+                <input type="text" id="clientName" placeholder="Investor Name" required>
+                <input type="tel" id="clientPhone" placeholder="WhatsApp Number" required>
+                <button type="submit">Unlock Investment Data</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="contact-hub">
+    <a href="https://wa.me/254777777798" target="_blank" class="hub-btn" style="background: #25D366;">
+        <svg style="width: 28px; fill: white;" viewBox="0 0 24 24"><path d="M12.031 6.172c-2.32 0-4.519.903-6.16 2.544-3.4 3.4-3.4 8.92 0 12.319l1.246 1.246-.921 3.374 3.46-.909 1.246 1.246c1.64 1.64 3.839 2.544 6.16 2.544 4.8 0 8.703-3.903 8.703-8.703s-3.903-8.703-8.734-8.703zm5.402 12.352c-.226.634-1.326 1.196-1.848 1.267-.523.071-1.047.142-2.984-.619-1.937-.761-3.181-2.734-3.276-2.864-.095-.13-.784-.951-.784-1.821 0-.87.452-1.296.619-1.474.166-.178.357-.226.476-.226.119 0 .238 0 .333.012.107.012.25.024.38.333.143.345.476 1.165.511 1.248.036.083.06.178.012.273-.048.107-.107.178-.178.262-.071.083-.154.19-.226.262-.083.083-.166.178-.071.345.095.166.428.713.915 1.153.63.56 1.165.737 1.332.82.166.083.262.071.357-.036.095-.107.404-.476.511-.642.107-.166.214-.143.357-.095.143.048.903.428 1.058.5.154.071.262.107.297.166.036.06.036.345-.19 1.011z"/></svg>
+    </a>
+    <a href="mailto:fapconsultancy@gmail.com" class="hub-btn" style="background: #000;">
+        <svg style="width: 24px; fill: white;" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </a>
+</div>
+
+<script>
+    const db = {
+        'NYALI LUXE VILLA': ['https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800','https://images.unsplash.com/photo-1600607687940-4e524cb35797?w=800'],
+        'OCEANVIEW SUITE': ['https://images.unsplash.com/photo-1494526585095-c41746248156?w=800','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800'],
+        'KILIFI HORIZON': ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800','https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800']
+    };
+
+    function openAppleModal(title, price, loc) {
+        const m = document.getElementById('appleModal');
+        document.getElementById('mTitle').innerText = title;
+        document.getElementById('mPrice').innerText = price;
+        document.getElementById('mLocation').innerText = loc;
+        const main = document.getElementById('modalMain');
+        const tabs = document.getElementById('miniTabs');
+        const imgs = db[title];
+        main.src = imgs[0];
+        tabs.innerHTML = '';
+        imgs.forEach((s, i) => {
+            const d = document.createElement('div');
+            d.className = `tab-dot ${i===0?'active':''}`;
+            d.innerHTML = `<img src="${s}">`;
+            d.onclick = () => {
+                main.style.opacity = 0;
+                setTimeout(() => { main.src = s; main.style.opacity = 1; }, 200);
+                document.querySelectorAll('.tab-dot').forEach(x => x.classList.remove('active'));
+                d.classList.add('active');
+            };
+            tabs.appendChild(d);
+        });
+        m.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAppleModal() { 
+        document.getElementById('appleModal').style.display = 'none'; 
+        document.body.style.overflow = 'auto';
+    }
+
+    function handleInquiry() {
+        const n = document.getElementById('clientName').value;
+        const t = document.getElementById('mTitle').innerText;
+        window.open(`https://wa.me/254777777798?text=Interest in ${t} - Client: ${n}`);
+    }
+
+    window.onclick = (e) => { if(e.target.id==='appleModal') closeAppleModal(); }
+</script>
+
+</body>
+</html>
