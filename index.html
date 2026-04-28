@@ -1,314 +1,783 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>FAP PRECIOUS | Institutional Real Estate Equity | Kenya</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FAP PRECIOUS | Private Real Estate Advisory</title>
 
-    <style>
-        :root {
-            --apple-bg: #fbfbfd;
-            --white: #ffffff;
-            --black: #000000;
-            --gray-text: #6e6e73;
-            --blue-link: #0066cc;
-            --accent-gold: #c6a34f;
-            --glass-blur: rgba(255, 255, 255, 0.72);
-            --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
+<!-- APPLE-LEVEL PROFESSIONAL TYPOGRAPHY + BETTER VISIBILITY -->
+<!-- REPLACE ONLY YOUR <head> FONT LINKS + ENTIRE <style> BLOCK WITH THIS -->
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-            background: var(--apple-bg);
-            color: var(--black);
-            line-height: 1.45;
-            letter-spacing: -0.012em;
-            overflow-x: hidden;
-        }
+<style>
+:root{
+--gold:#b9923f;
+--gold2:#d8b15d;
+--bg:#f5f5f7;
+--white:#ffffff;
+--soft:#fbfbfd;
+--text:#1d1d1f;
+--muted:#6e6e73;
+--line:#e5e5ea;
+--blue:#0071e3;
+--shadow:0 20px 60px rgba(0,0,0,.08);
+--radius:28px;
+--transition:all .35s cubic-bezier(.22,1,.36,1);
+}
 
-        /* Apple-Style Navigation */
-        header {
-            position: fixed; top: 0; left: 0; width: 100%; z-index: 2000;
-            background: var(--glass-blur);
-            backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
 
-        .navbar { height: 54px; max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; }
-        .logo { font-weight: 700; font-size: 1.1rem; color: var(--black); text-decoration: none; letter-spacing: -0.04em; }
-        .logo span { color: var(--accent-gold); }
-        nav { display: flex; gap: 34px; }
-        nav a { color: var(--black); font-size: 0.8rem; font-weight: 400; text-decoration: none; opacity: 0.8; transition: 0.3s; }
-        nav a:hover { opacity: 1; color: var(--blue-link); }
+html,body{
+overflow-x:hidden;
+}
 
-        /* Immersive Hero */
-        .hero {
-            height: 90vh; 
-            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), 
-                        url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2000&q=80');
-            background-size: cover; background-position: center;
-            display: flex; align-items: center; justify-content: center;
-            text-align: center; color: white;
-        }
+body{
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.55;
+letter-spacing:-0.01em;
+-webkit-font-smoothing:antialiased;
+text-rendering:optimizeLegibility;
+}
 
-        .hero-content { max-width: 900px; padding: 20px; }
-        .hero h1 { font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-bottom: 20px; }
-        .hero p { font-size: 1.4rem; font-weight: 500; opacity: 0.9; margin-bottom: 40px; }
+.container{
+width:92%;
+max-width:1360px;
+margin:auto;
+}
 
-        /* General Layout */
-        section { padding: 100px 0; }
-        .container { width: 92%; max-width: 1200px; margin: 0 auto; }
-        .section-tag { color: var(--accent-gold); font-weight: 700; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 10px; display: block; }
-        .section-title { font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 50px; }
+a{
+text-decoration:none;
+color:inherit;
+}
 
-        /* Property Grid */
-        .property-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        .prop-card {
-            background: white; border-radius: 22px; overflow: hidden;
-            transition: var(--transition-smooth); cursor: pointer;
-            border: 1px solid rgba(0,0,0,0.05); position: relative;
-        }
-        .prop-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.12); }
-        .prop-img-box { height: 450px; overflow: hidden; }
-        .prop-img-box img { width: 100%; height: 100%; object-fit: cover; }
-        .prop-overlay-info {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.9));
-            color: white;
-        }
+img{
+display:block;
+max-width:100%;
+}
 
-        /* Apple Modal */
-        .modal {
-            position: fixed; inset: 0; background: rgba(255,255,255,0.8);
-            backdrop-filter: blur(25px); display: none; z-index: 3000;
-            align-items: center; justify-content: center;
-        }
-        .modal-content {
-            background: var(--white); width: 95%; max-width: 1100px;
-            height: 85vh; border-radius: 32px; display: grid; grid-template-columns: 1.2fr 0.8fr;
-            overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,0.2); position: relative;
-        }
-        .modal-gallery { background: #000; position: relative; }
-        .modal-main-img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s opacity; }
-        .gallery-tabs {
-            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-            display: flex; gap: 12px; background: rgba(255,255,255,0.2);
-            padding: 8px; border-radius: 50px; backdrop-filter: blur(10px);
-        }
-        .tab-dot { width: 60px; height: 40px; border-radius: 8px; cursor: pointer; opacity: 0.6; overflow: hidden; border: 2px solid transparent; }
-        .tab-dot.active { opacity: 1; border-color: var(--white); }
-        .tab-dot img { width: 100%; height: 100%; object-fit: cover; }
-        .modal-details { padding: 60px; overflow-y: auto; }
-        .close-btn { position: absolute; top: 20px; right: 20px; font-size: 2rem; cursor: pointer; z-index: 10; width: 44px; height: 44px; background: #f2f2f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+/* HEADER */
 
-        .lead-form input { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid #d2d2d7; margin-bottom: 12px; font-size: 1rem; font-family: inherit; }
-        .lead-form button { width: 100%; padding: 18px; border-radius: 12px; background: var(--blue-link); color: white; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; }
-        .lead-form button:hover { background: #0077ed; }
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:3000;
+padding:16px 0;
+transition:var(--transition);
+}
 
-        /* Floating Action Hub */
-        .contact-hub { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 12px; z-index: 5000; }
-        .hub-btn { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transition: 0.3s; }
-        .hub-btn:hover { transform: scale(1.1); }
+header.scrolled{
+background:rgba(255,255,255,.82);
+backdrop-filter:saturate(180%) blur(20px);
+border-bottom:1px solid rgba(0,0,0,.06);
+padding:10px 0;
+}
 
-        @media (max-width: 900px) {
-            .property-grid, .modal-content, .intel-dashboard { grid-template-columns: 1fr !important; }
-            .modal-content { height: 95vh; }
-            nav { display: none; }
-            .section-title { font-size: 2.2rem; }
-            .services-grid { grid-template-columns: 1fr !important; }
-        }
-    </style>
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+}
+
+.logo{
+font-family:"Plus Jakarta Sans",Inter,sans-serif;
+font-size:1.35rem;
+font-weight:800;
+letter-spacing:-0.03em;
+color:var(--text);
+}
+
+.logo span{
+color:var(--gold);
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:34px;
+}
+
+.nav-links a{
+font-size:.92rem;
+font-weight:600;
+color:var(--muted);
+}
+
+.nav-links a:hover{
+color:var(--text);
+}
+
+.cta-nav{
+padding:12px 22px;
+background:var(--text);
+color:#fff !important;
+border-radius:999px;
+font-size:.85rem;
+font-weight:700;
+}
+
+.cta-nav:hover{
+background:var(--blue);
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+background:
+linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.78)),
+url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=2400&q=80') center/cover no-repeat;
+}
+
+.hero-content{
+max-width:860px;
+padding-top:70px;
+}
+
+.eyebrow{
+display:inline-block;
+font-size:.78rem;
+font-weight:700;
+letter-spacing:.18em;
+text-transform:uppercase;
+color:var(--gold);
+margin-bottom:18px;
+}
+
+.hero h1{
+font-family:"Plus Jakarta Sans",Inter,sans-serif;
+font-size:clamp(3.4rem,8vw,6.3rem);
+line-height:.94;
+font-weight:800;
+letter-spacing:-0.05em;
+max-width:900px;
+margin-bottom:20px;
+color:var(--text);
+}
+
+.hero p{
+font-size:1.15rem;
+line-height:1.75;
+color:#424245;
+max-width:700px;
+margin-bottom:34px;
+font-weight:500;
+}
+
+.btn-wrap{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:16px 30px;
+border-radius:999px;
+font-size:.95rem;
+font-weight:700;
+transition:var(--transition);
+}
+
+.btn.gold{
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+color:#fff;
+box-shadow:0 14px 30px rgba(185,146,63,.22);
+}
+
+.btn.gold:hover{
+transform:translateY(-3px);
+}
+
+.btn.light{
+background:#fff;
+border:1px solid var(--line);
+color:var(--text);
+}
+
+.btn.light:hover{
+background:#f0f0f2;
+}
+
+/* GENERAL */
+
+section{
+padding:110px 0;
+}
+
+.section-header{
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+gap:30px;
+margin-bottom:54px;
+flex-wrap:wrap;
+}
+
+.section-title{
+font-family:"Plus Jakarta Sans",Inter,sans-serif;
+font-size:clamp(2.4rem,5vw,4rem);
+line-height:1;
+font-weight:800;
+letter-spacing:-0.04em;
+color:var(--text);
+}
+
+.section-text{
+max-width:520px;
+font-size:1rem;
+line-height:1.8;
+color:var(--muted);
+font-weight:500;
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:28px;
+}
+
+.card{
+background:#fff;
+border:1px solid rgba(0,0,0,.05);
+border-radius:var(--radius);
+overflow:hidden;
+box-shadow:var(--shadow);
+transition:var(--transition);
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 30px 80px rgba(0,0,0,.12);
+}
+
+.card-img{
+height:420px;
+overflow:hidden;
+position:relative;
+}
+
+.card-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:1.2s;
+}
+
+.card:hover .card-img img{
+transform:scale(1.06);
+}
+
+.badge{
+position:absolute;
+top:18px;
+left:18px;
+padding:8px 14px;
+background:rgba(255,255,255,.92);
+border-radius:999px;
+font-size:.72rem;
+font-weight:800;
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text);
+}
+
+.card-content{
+padding:24px;
+}
+
+.price{
+font-size:1.55rem;
+font-weight:800;
+letter-spacing:-0.03em;
+color:var(--gold);
+margin-bottom:6px;
+}
+
+.title{
+font-size:1.15rem;
+font-weight:800;
+color:var(--text);
+margin-bottom:8px;
+}
+
+.meta{
+font-size:.95rem;
+font-weight:500;
+color:var(--muted);
+margin-bottom:16px;
+}
+
+.link{
+font-size:.82rem;
+font-weight:800;
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--blue);
+}
+
+/* ADVISORY */
+
+#advisory{
+background:var(--soft);
+}
+
+.adv-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:22px;
+}
+
+.adv{
+background:#fff;
+border-radius:26px;
+padding:34px;
+border:1px solid rgba(0,0,0,.05);
+box-shadow:var(--shadow);
+}
+
+.adv-num{
+display:block;
+font-size:2rem;
+font-weight:800;
+letter-spacing:-0.04em;
+color:var(--gold);
+margin-bottom:10px;
+}
+
+.adv h3{
+font-size:1.15rem;
+font-weight:800;
+margin-bottom:10px;
+}
+
+.adv p{
+font-size:.98rem;
+line-height:1.8;
+font-weight:500;
+color:var(--muted);
+}
+
+/* CTA BAND */
+
+.band{
+padding:90px 50px;
+border-radius:36px;
+text-align:center;
+background:
+linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.82)),
+url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=2200&q=80') center/cover;
+border:1px solid rgba(0,0,0,.05);
+}
+
+.band h2{
+font-family:"Plus Jakarta Sans",Inter,sans-serif;
+font-size:clamp(2.2rem,5vw,4rem);
+font-weight:800;
+letter-spacing:-0.04em;
+margin-bottom:16px;
+}
+
+.band p{
+max-width:760px;
+margin:auto auto 26px;
+font-size:1.05rem;
+line-height:1.8;
+color:var(--muted);
+font-weight:500;
+}
+
+/* FOOTER */
+
+footer{
+background:#fff;
+padding:90px 0 34px;
+border-top:1px solid rgba(0,0,0,.05);
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:50px;
+padding-bottom:34px;
+border-bottom:1px solid var(--line);
+}
+
+.footer-head{
+font-size:.78rem;
+font-weight:800;
+letter-spacing:.16em;
+text-transform:uppercase;
+color:var(--gold);
+margin-bottom:16px;
+}
+
+.footer-link,
+footer p{
+font-size:.96rem;
+line-height:1.9;
+font-weight:500;
+color:var(--muted);
+}
+
+.copy{
+padding-top:22px;
+font-size:.88rem;
+color:#8e8e93;
+font-weight:500;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(255,255,255,.86);
+backdrop-filter:blur(18px);
+z-index:5000;
+align-items:center;
+justify-content:center;
+padding:24px;
+}
+
+.modal-box{
+width:100%;
+max-width:1180px;
+height:86vh;
+background:#fff;
+border-radius:32px;
+overflow:hidden;
+display:grid;
+grid-template-columns:1.1fr .9fr;
+box-shadow:0 40px 100px rgba(0,0,0,.18);
+}
+
+.modal-gallery img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.modal-info{
+padding:46px 38px;
+overflow-y:auto;
+}
+
+.modal-price{
+font-size:1.45rem;
+font-weight:800;
+color:var(--gold);
+margin:12px 0 18px;
+}
+
+.modal-info p{
+font-size:1rem;
+line-height:1.8;
+font-weight:500;
+color:var(--muted);
+margin-bottom:28px;
+}
+
+.close{
+position:absolute;
+top:22px;
+right:26px;
+font-size:2rem;
+font-weight:300;
+cursor:pointer;
+color:var(--text);
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+.grid{
+grid-template-columns:1fr 1fr;
+}
+.adv-grid,.footer-grid{
+grid-template-columns:1fr 1fr;
+}
+.modal-box{
+grid-template-columns:1fr;
+height:auto;
+max-height:92vh;
+overflow:auto;
+}
+}
+
+@media(max-width:760px){
+.nav-links{
+display:none;
+}
+.grid,.adv-grid,.footer-grid{
+grid-template-columns:1fr;
+}
+.hero h1{
+font-size:3.2rem;
+}
+.section-title{
+font-size:2.3rem;
+}
+.band{
+padding:60px 24px;
+}
+}
+</style>
 </head>
+
 <body>
 
-<header>
-    <div class="navbar">
-        <a href="#" class="logo">FAP <span>PRECIOUS</span></a>
-        <nav>
-            <a href="#properties">Acquisitions</a>
-            <a href="#intel">Intelligence</a>
-            <a href="#services">Services</a>
-        </nav>
-        <a href="tel:+254777777798" style="background:var(--black); color:white; padding: 8px 18px; border-radius:20px; font-size:0.75rem; text-decoration:none; font-weight:600;">Contact</a>
-    </div>
+<header id="header">
+<div class="container nav">
+<a href="#" class="logo">FAP <span>PRECIOUS</span></a>
+
+<div class="nav-links">
+<a href="#listings">Portfolio</a>
+<a href="#advisory">Advisory</a>
+<a href="#contact">Contact</a>
+<a href="https://wa.me/254777777798" class="cta-nav">Private Inquiry</a>
+</div>
+</div>
 </header>
 
 <section class="hero">
-    <div class="hero-content">
-        <span class="section-tag" style="color:white; opacity:0.8;">Boutique Real Estate Advisory</span>
-        <h1>Acquire. Liquidate. <span>Scale.</span></h1>
-        <p>Strategic Property Consultancy for East African Investors.</p>
-        <a href="#properties" style="background:white; color:black; padding: 18px 40px; border-radius:40px; text-decoration:none; font-weight:600; font-size: 1.1rem; display: inline-block;">Explore Assets</a>
-    </div>
+<div class="container hero-content">
+<span class="eyebrow">Luxury Property Intelligence</span>
+<h1>Intelligence Behind Every Investment.</h1>
+<p>Institutional-grade real estate advisory and curated property sourcing for premium buyers, investors and diaspora clients.</p>
+
+<div class="btn-wrap">
+<a href="#listings" class="btn gold">Explore Portfolio</a>
+<a href="#contact" class="btn light">Book Consultation</a>
+</div>
+</div>
 </section>
 
-<section id="properties" class="container">
-    <span class="section-tag">Market Curations</span>
-    <h2 class="section-title">Prime Acquisitions</h2>
-    <div class="property-grid">
-        <div class="prop-card" onclick="openAppleModal('NYALI LUXE VILLA', 'KES 42.0M', 'Nyali, Mombasa')">
-            <div class="prop-img-box"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"></div>
-            <div class="prop-overlay-info">
-                <p style="font-weight:700; font-size:1.2rem;">Nyali Luxe Portfolio</p>
-                <p style="opacity:0.8; font-size:0.9rem;">5-Bed Mansion • 12% Yield</p>
-            </div>
-        </div>
-        <div class="prop-card" onclick="openAppleModal('OCEANVIEW SUITE', 'KES 16.5M', 'Shanzu, North Coast')">
-            <div class="prop-img-box"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80"></div>
-            <div class="prop-overlay-info">
-                <p style="font-weight:700; font-size:1.2rem;">Oceanview Executive</p>
-                <p style="opacity:0.8; font-size:0.9rem;">2-Bed Penthouse • High ROI</p>
-            </div>
-        </div>
-        <div class="prop-card" onclick="openAppleModal('KILIFI HORIZON', 'KES 8.5M', 'Bofa Beach, Kilifi')">
-            <div class="prop-img-box"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"></div>
-            <div class="prop-overlay-info">
-                <p style="font-weight:700; font-size:1.2rem;">Kilifi Horizon Land</p>
-                <p style="opacity:0.8; font-size:0.9rem;">Beachfront Land • Pre-Development</p>
-            </div>
-        </div>
-    </div>
-</section>
+<section id="listings">
+<div class="container">
 
-<section id="intel" style="background: #000; color: white; border-radius: 40px; margin: 0 20px;">
-    <div class="container">
-        <span class="section-tag">Quantitative Research</span>
-        <h2 class="section-title" style="color: white;">Market Intelligence</h2>
-        <div class="intel-dashboard" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 60px 0;">
-            <div class="metric-box">
-                <h4 style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; color: var(--white);">+12.4%</h4>
-                <p style="color: #86868b; border-left: 2px solid var(--accent-gold); padding-left: 20px;">Annual Appreciation<br><small>Mombasa North Coast</small></p>
-            </div>
-            <div class="metric-box">
-                <h4 style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; color: var(--white);">92%</h4>
-                <p style="color: #86868b; border-left: 2px solid var(--accent-gold); padding-left: 20px;">Asset Occupancy<br><small>Verified Q1 2026</small></p>
-            </div>
-            <div class="metric-box">
-                <h4 style="font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; color: var(--white);">4.2B+</h4>
-                <p style="color: #86868b; border-left: 2px solid var(--accent-gold); padding-left: 20px;">Advised Volume<br><small>Strategic Deal Flow</small></p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="services" class="container">
-    <div class="services-grid" style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: center;">
-        <div>
-            <span class="section-tag">Consultancy Level</span>
-            <h2 class="section-title">Strategic Verticals</h2>
-            <p style="color: var(--gray-text); font-size: 1.1rem; line-height: 1.6;">Precision wealth engineering through four core pillars.</p>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
-            <div style="background: #f5f5f7; padding: 30px; border-radius: 24px;"><h3>01. Sales</h3><p style="font-size: 0.9rem; color: var(--gray-text);">Discreet disposal of prime assets.</p></div>
-            <div style="background: #f5f5f7; padding: 30px; border-radius: 24px;"><h3>02. Marketing</h3><p style="font-size: 0.9rem; color: var(--gray-text);">Institutional grade positioning.</p></div>
-            <div style="background: #f5f5f7; padding: 30px; border-radius: 24px;"><h3>03. Management</h3><p style="font-size: 0.9rem; color: var(--gray-text);">Yield-focused asset care.</p></div>
-            <div style="background: #f5f5f7; padding: 30px; border-radius: 24px;"><h3>04. Letting</h3><p style="font-size: 0.9rem; color: var(--gray-text);">High-occupancy strategies.</p></div>
-        </div>
-    </div>
-</section>
-
-<footer style="background: #000; color: #86868b; padding: 100px 0 40px;">
-    <div class="container">
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 60px; margin-bottom: 60px;">
-            <div>
-                <h3 style="color: white; margin-bottom: 20px;">FAP PRECIOUS</h3>
-                <p style="font-size: 0.95rem; max-width: 400px;">Private real estate advisory built on data intelligence and legal rigor. Professional consultancy for the coastal market.</p>
-            </div>
-            <div>
-                <h4 style="color: white; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 20px;">Location</h4>
-                <p style="color: white;">Nyali, Mombasa, Kenya</p>
-                <p>Principal: +254 777 777 798</p>
-            </div>
-            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1);">
-                <h4 style="color: white; margin-bottom: 10px;">Contact Desk</h4>
-                <a href="mailto:fapconsultancy@gmail.com" style="color: var(--blue-link); text-decoration: none; display: block; margin-bottom: 10px;">fapconsultancy@gmail.com</a>
-                <p style="font-size: 0.8rem;">Mon - Fri: 09:00 - 17:00</p>
-            </div>
-        </div>
-        <p style="font-size: 0.75rem; border-top: 1px solid #333; padding-top: 30px;">© 2026 FAP Precious Properties. Professional Consultancy Level.</p>
-    </div>
-</footer>
-
-<div class="modal" id="appleModal">
-    <div class="modal-content">
-        <span onclick="closeAppleModal()" class="close-btn">&times;</span>
-        <div class="modal-gallery">
-            <img id="modalMain" class="modal-main-img" src="">
-            <div id="miniTabs" class="gallery-tabs"></div>
-        </div>
-        <div class="modal-details">
-            <span id="mLocation" class="section-tag"></span>
-            <h2 id="mTitle" style="margin-bottom: 10px;"></h2>
-            <p id="mPrice" style="color: var(--blue-link); font-size: 1.5rem; font-weight: 700; margin-bottom: 30px;"></p>
-            <form class="lead-form" onsubmit="handleInquiry(); return false;">
-                <input type="text" id="clientName" placeholder="Investor Name" required>
-                <input type="tel" id="clientPhone" placeholder="WhatsApp Number" required>
-                <button type="submit">Unlock Investment Data</button>
-            </form>
-        </div>
-    </div>
+<div class="section-header">
+<div>
+<span class="eyebrow">Curated Portfolio</span>
+<h2 class="section-title">Signature Holdings</h2>
 </div>
 
-<div class="contact-hub">
-    <a href="https://wa.me/254777777798" target="_blank" class="hub-btn" style="background: #25D366;">
-        <svg style="width: 28px; fill: white;" viewBox="0 0 24 24"><path d="M12.031 6.172c-2.32 0-4.519.903-6.16 2.544-3.4 3.4-3.4 8.92 0 12.319l1.246 1.246-.921 3.374 3.46-.909 1.246 1.246c1.64 1.64 3.839 2.544 6.16 2.544 4.8 0 8.703-3.903 8.703-8.703s-3.903-8.703-8.734-8.703zm5.402 12.352c-.226.634-1.326 1.196-1.848 1.267-.523.071-1.047.142-2.984-.619-1.937-.761-3.181-2.734-3.276-2.864-.095-.13-.784-.951-.784-1.821 0-.87.452-1.296.619-1.474.166-.178.357-.226.476-.226.119 0 .238 0 .333.012.107.012.25.024.38.333.143.345.476 1.165.511 1.248.036.083.06.178.012.273-.048.107-.107.178-.178.262-.071.083-.154.19-.226.262-.083.083-.166.178-.071.345.095.166.428.713.915 1.153.63.56 1.165.737 1.332.82.166.083.262.071.357-.036.095-.107.404-.476.511-.642.107-.166.214-.143.357-.095.143.048.903.428 1.058.5.154.071.262.107.297.166.036.06.036.345-.19 1.011z"/></svg>
-    </a>
-    <a href="mailto:fapconsultancy@gmail.com" class="hub-btn" style="background: #000;">
-        <svg style="width: 24px; fill: white;" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-    </a>
+<p class="section-text">Hand-selected assets positioned for prestige ownership, capital growth and strategic yield.</p>
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="openModal('villa')">
+<div class="card-img">
+<img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80">
+<div class="badge">Available</div>
+</div>
+<div class="card-content">
+<div class="price">KES 42M</div>
+<div class="title">Nyali Grand Villa</div>
+<div class="meta">5 Bed • Pool • Nyali</div>
+<div class="link">VIEW DETAILS →</div>
+</div>
+</div>
+
+<div class="card" onclick="openModal('suite')">
+<div class="card-img">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80">
+<div class="badge">Investor Choice</div>
+</div>
+<div class="card-content">
+<div class="price">KES 16.5M</div>
+<div class="title">Oceanview Executive Suite</div>
+<div class="meta">2 Bed • Sea View • Shanzu</div>
+<div class="link">VIEW DETAILS →</div>
+</div>
+</div>
+
+<div class="card" onclick="openModal('land')">
+<div class="card-img">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
+<div class="badge">Land Bank</div>
+</div>
+<div class="card-content">
+<div class="price">KES 8.5M</div>
+<div class="title">Kilifi Horizon Parcel</div>
+<div class="meta">Beachfront • Kilifi</div>
+<div class="link">VIEW DETAILS →</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="advisory">
+<div class="container">
+
+<div class="section-header">
+<div>
+<span class="eyebrow">Strategic Intelligence</span>
+<h2 class="section-title">Beyond Brokerage.</h2>
+</div>
+</div>
+
+<div class="adv-grid">
+
+<div class="adv">
+<span class="adv-num">01</span>
+<h3>Acquisition Strategy</h3>
+<p>Source premium assets aligned to yield, prestige and appreciation.</p>
+</div>
+
+<div class="adv">
+<span class="adv-num">02</span>
+<h3>Discreet Disposal</h3>
+<p>Private off-market exits for owners who value confidentiality.</p>
+</div>
+
+<div class="adv">
+<span class="adv-num">03</span>
+<h3>Diaspora Concierge</h3>
+<p>Remote acquisition support with verified legal workflows.</p>
+</div>
+
+<div class="adv">
+<span class="adv-num">04</span>
+<h3>Market Analytics</h3>
+<p>Data-led insights across rental demand and growth corridors.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="container">
+<div class="band">
+<h2>Private Wealth Deserves Precision.</h2>
+<p>Whether acquiring a residence or expanding investments, our advisory desk is built for exact outcomes.</p>
+<a href="https://wa.me/254777777798" class="btn gold">Speak With Advisory Desk</a>
+</div>
+</section>
+
+<footer id="contact">
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<a href="#" class="logo">FAP <span>PRECIOUS</span></a>
+<p style="margin-top:16px;color:var(--muted);max-width:420px;">
+Boutique consultancy serving premium buyers, investors and asset owners across Kenya.
+</p>
+</div>
+
+<div>
+<div class="footer-head">Contact</div>
+<a href="tel:+254777777798" class="footer-link">+254 777 777 798</a>
+<a href="mailto:fapconsultancy@gmail.com" class="footer-link">fapconsultancy@gmail.com</a>
+</div>
+
+<div>
+<div class="footer-head">Office</div>
+<p class="footer-link">Nyali, Mombasa</p>
+<p class="footer-link">Private Meetings by Appointment</p>
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 FAP Precious Properties. All rights reserved.
+</div>
+
+</div>
+</footer>
+
+<div class="modal" id="modal">
+<div class="close" onclick="closeModal()">&times;</div>
+
+<div class="modal-box">
+<div class="modal-gallery">
+<img id="mainImg" src="">
+</div>
+
+<div class="modal-info">
+<span class="eyebrow" id="loc"></span>
+<h2 class="section-title" id="ptitle"></h2>
+<div class="modal-price" id="pprice"></div>
+<p id="pdesc"></p>
+<a href="https://wa.me/254777777798" class="btn gold">Request Private Viewing</a>
+</div>
+</div>
 </div>
 
 <script>
-    const db = {
-        'NYALI LUXE VILLA': ['https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800','https://images.unsplash.com/photo-1600607687940-4e524cb35797?w=800'],
-        'OCEANVIEW SUITE': ['https://images.unsplash.com/photo-1494526585095-c41746248156?w=800','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800'],
-        'KILIFI HORIZON': ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800','https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800']
-    };
+window.addEventListener("scroll",()=>{
+const h=document.getElementById("header");
+window.scrollY>40 ? h.classList.add("scrolled") : h.classList.remove("scrolled");
+});
 
-    function openAppleModal(title, price, loc) {
-        const m = document.getElementById('appleModal');
-        document.getElementById('mTitle').innerText = title;
-        document.getElementById('mPrice').innerText = price;
-        document.getElementById('mLocation').innerText = loc;
-        const main = document.getElementById('modalMain');
-        const tabs = document.getElementById('miniTabs');
-        const imgs = db[title];
-        main.src = imgs[0];
-        tabs.innerHTML = '';
-        imgs.forEach((s, i) => {
-            const d = document.createElement('div');
-            d.className = `tab-dot ${i===0?'active':''}`;
-            d.innerHTML = `<img src="${s}">`;
-            d.onclick = () => {
-                main.style.opacity = 0;
-                setTimeout(() => { main.src = s; main.style.opacity = 1; }, 200);
-                document.querySelectorAll('.tab-dot').forEach(x => x.classList.remove('active'));
-                d.classList.add('active');
-            };
-            tabs.appendChild(d);
-        });
-        m.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-    }
+const db={
+villa:{
+title:"Nyali Grand Villa",
+loc:"Nyali, Mombasa",
+price:"KES 42,000,000",
+desc:"Five-bedroom executive residence with pool, landscaped grounds and elite residential setting.",
+img:"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=80"
+},
+suite:{
+title:"Oceanview Executive Suite",
+loc:"Shanzu, North Coast",
+price:"KES 16,500,000",
+desc:"Premium two-bedroom suite designed for lifestyle ownership and high-yield short stay returns.",
+img:"https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1400&q=80"
+},
+land:{
+title:"Kilifi Horizon Parcel",
+loc:"Bofa Beach, Kilifi",
+price:"KES 8,500,000",
+desc:"Rare coastal land opportunity ideal for boutique development or long-term holding.",
+img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80"
+}
+};
 
-    function closeAppleModal() { 
-        document.getElementById('appleModal').style.display = 'none'; 
-        document.body.style.overflow = 'auto';
-    }
+function openModal(id){
+const p=db[id];
+document.getElementById("modal").style.display="flex";
+document.getElementById("ptitle").innerText=p.title;
+document.getElementById("loc").innerText=p.loc;
+document.getElementById("pprice").innerText=p.price;
+document.getElementById("pdesc").innerText=p.desc;
+document.getElementById("mainImg").src=p.img;
+document.body.style.overflow="hidden";
+}
 
-    function handleInquiry() {
-        const n = document.getElementById('clientName').value;
-        const t = document.getElementById('mTitle').innerText;
-        window.open(`https://wa.me/254777777798?text=Interest in ${t} - Client: ${n}`);
-    }
+function closeModal(){
+document.getElementById("modal").style.display="none";
+document.body.style.overflow="auto";
+}
 
-    window.onclick = (e) => { if(e.target.id==='appleModal') closeAppleModal(); }
+window.onclick=(e)=>{
+if(e.target.id==="modal") closeModal();
+}
 </script>
 
 </body>

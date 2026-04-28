@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js"></script>
+</head>
+
+<body style="font-family:sans-serif; padding:40px;">
+
+<h2>Add Property</h2>
+
+<form id="propertyForm">
+<input type="text" placeholder="Title" id="title" required><br><br>
+<input type="text" placeholder="Location" id="loc" required><br><br>
+<input type="text" placeholder="Price" id="price" required><br><br>
+<input type="text" placeholder="Meta (e.g. 5 Bed • Pool)" id="meta"><br><br>
+<input type="text" placeholder="Badge (e.g. Available)" id="badge"><br><br>
+<textarea placeholder="Description" id="desc"></textarea><br><br>
+
+<input type="file" id="image" required><br><br>
+
+<button type="submit">Upload Property</button>
+</form>
+
+<script>
+const firebaseConfig = {
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_ID",
+  storageBucket: "YOUR_BUCKET",
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+const storage = firebase.storage();
+
+document.getElementById("propertyForm").addEventListener("submit", async (e)=>{
+e.preventDefault();
+
+const file = document.getElementById("image").files[0];
+
+// upload image
+const storageRef = storage.ref("properties/" + Date.now());
+await storageRef.put(file);
+const imgURL = await storageRef.getDownloadURL();
+
+// save property
+await db.collection("properties").add({
+title: title.value,
+loc: loc.value,
+price: price.value,
+meta: meta.value,
+badge: badge.value,
+desc: desc.value,
+img: imgURL,
+createdAt: new Date()
+});
+
+alert("Property uploaded!");
+e.target.reset();
+});
+</script>
+
+</body>
+</html>
